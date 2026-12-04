@@ -13,12 +13,22 @@ import { siteConfig } from "@/lib/site";
 const path = "/2027-medicare-advantage-plans-deschutes-county";
 const title = "2027 Medicare Advantage Plans in Deschutes County";
 const description =
-  "Track official 2027 Medicare Advantage plan availability for Deschutes County and separate confirmed provider updates from plan counts and benefits still pending.";
+  "See the four Medicare Advantage plans listed for Deschutes County in CMS’s November 2026 file for the 2027 plan year, plus High Lakes and St. Charles network updates.";
 const sources = [
   CMS_PLAN_LANDSCAPE,
+  {
+    href: "https://www.cms.gov/files/zip/cy2027-landscape-202611.zip",
+    label: "2027 plan landscape, November 2026 release (ZIP)",
+    publisher: "Centers for Medicare & Medicaid Services",
+  },
   MEDICARE_PLAN_COMPARE,
   PRAXIS_2027_INSURANCE_UPDATE,
   ST_CHARLES_INSURANCE,
+  {
+    href: "https://pacificsource.com/article/continued-access-care-through-st-charles-health-system",
+    label: "October 2026 St. Charles agreement for 2027 Medicare plans",
+    publisher: "PacificSource",
+  },
   SUMMIT_MEDICARE,
 ];
 
@@ -38,23 +48,23 @@ export const metadata: Metadata = {
 const statusRows = [
   [
     "Official 2027 Deschutes County plan count",
-    "Pending",
-    "CMS' public landscape page still points to its 2026 landscape file as of September 27, 2026.",
+    "Four listed by CMS",
+    "Three PacificSource plans are open to general enrollment, subject to Medicare eligibility. A fourth is a Dual Eligible Special Needs Plan (D-SNP), with separate eligibility requirements.",
   ],
   [
     "2027 premiums and benefits",
-    "Pending",
-    "Do not reuse 2026 premiums, dental allowances, copays, or out-of-pocket limits as if they were 2027 values.",
+    "Available by plan",
+    "Use Medicare Plan Compare with your ZIP code and read the 2027 plan documents for current premiums, copays, benefits and limits.",
   ],
   [
     "Praxis / High Lakes participation",
     "Partly confirmed",
-    "Praxis has published an Oregon 2027 participation list; exact county plans, locations, and clinicians still require verification.",
+    "Praxis says it will not accept UnitedHealthcare Medicare Advantage in Oregon in 2027. Verify other plans by exact plan, location and clinician.",
   ],
   [
     "St. Charles participation",
     "Plan-specific",
-    "The current page identifies commonly billed insurers and important 2026 context, but it is not a blanket 2027 guarantee.",
+    "PacificSource announced a St. Charles agreement that includes Medicare plans in 2027. Verify your exact plan, facility and clinician.",
   ],
   [
     "Summit Health participation",
@@ -65,9 +75,9 @@ const statusRows = [
 
 const faqItems = [
   {
-    question: "How many Medicare Advantage plans will Deschutes County have in 2027?",
+    question: "How many 2027 Medicare Advantage plans does CMS list for Deschutes County?",
     answer:
-      "The official 2027 county count was still pending at this page’s September 27, 2026 review. Use the CMS landscape file and Medicare Plan Compare when 2027 data is posted rather than carrying forward a 2026 count.",
+      "CMS’s November 2026 file lists four individual Medicare Advantage plans for the 2027 plan year in Deschutes County, all from PacificSource. Three are general-enrollment plans and one is a Dual Eligible Special Needs Plan. The count excludes stand-alone Part D and employer plans. Check Medicare Plan Compare for current options at your ZIP code.",
   },
   {
     question: "Will every Deschutes County provider accept the same 2027 plans?",
@@ -80,7 +90,7 @@ const faqItems = [
       "No. A statewide provider statement does not establish that a matching plan is sold at your ZIP code or that every location and clinician participates.",
   },
   {
-    question: "What should I compare when final 2027 plans appear?",
+    question: "What should I compare when choosing a 2027 plan?",
     answer:
       "Compare covered prescriptions, pharmacy pricing, local providers, referrals and authorizations, premium, likely medical cost sharing, annual maximum out-of-pocket exposure, and travel access.",
   },
@@ -94,7 +104,7 @@ export default function DeschutesCountyMedicareAdvantage2027Page() {
       description={description}
       crumb="Deschutes County 2027 Plans"
       published="2026-09-27"
-      modified="2026-09-27"
+      modified="2026-12-04"
       sources={sources}
       articleType="NewsArticle"
       articleSection="Deschutes County Medicare Advantage"
@@ -105,20 +115,20 @@ export default function DeschutesCountyMedicareAdvantage2027Page() {
         "Central Oregon Medicare provider networks",
       ]}
       faqItems={faqItems}
-      ctaHeading="Compare Deschutes County Plans When 2027 Data Is Final"
+      ctaHeading="Compare 2027 Deschutes County Plans"
       ctaSubheading="A local licensed agent can help verify availability, doctors, prescriptions, and total expected cost."
     >
       <p>
-        Official 2027 Medicare Advantage plan counts, premiums, star ratings, and benefit details
-        for Deschutes County should not be guessed from early announcements. This page records what
-        is confirmed and what still requires the official CMS county landscape or Medicare Plan
-        Compare data.
+        CMS lists four individual Medicare Advantage plans in Deschutes County for 2027, all from
+        PacificSource, in its November 2026 landscape file. That is a dated snapshot, not a guarantee
+        of what you can enroll in today. Check Medicare Plan Compare with your ZIP code.
       </p>
 
       <aside className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-6 text-base text-amber-950">
-        <strong>Status as of September 27, 2026:</strong> CMS&apos; public Medicare Advantage and Part D
-        landscape page still lists the 2026 landscape. We are not publishing a 2027 plan count,
-        “lowest premium,” or carrier list until official Deschutes County data is available.
+        <strong>What the four plans include:</strong> Oregon Basic does not include Part D.
+        Cascade Classic Rx and Cascade Premier Rx include Part D. Oregon Dual Rx also includes
+        Part D and has separate eligibility requirements. The count excludes stand-alone drug
+        plans and employer plans.
       </aside>
 
       <h2 className="pt-4 text-3xl font-bold text-gray-900">Deschutes County 2027 status board</h2>
@@ -151,18 +161,18 @@ export default function DeschutesCountyMedicareAdvantage2027Page() {
         plan ID, your ZIP code, and the individual providers you use.
       </p>
 
-      <h2 className="pt-4 text-3xl font-bold text-gray-900">Confirmed local signals worth watching</h2>
+      <h2 className="pt-4 text-3xl font-bold text-gray-900">What High Lakes, St. Charles and Summit say</h2>
       <ul className="list-disc space-y-3 pl-7">
         <li>
-          <strong>High Lakes / Praxis:</strong> Praxis lists Aetna, HealthSpring, PacificSource, and
-          Regence Medicare Advantage participation for Oregon in 2027. It says UnitedHealthcare
-          negotiations are ongoing and a termination could occur.
+          <strong>High Lakes / Praxis:</strong> Praxis says its Oregon UnitedHealthcare Medicare
+          Advantage contract ended and it will not accept that coverage in 2027. This is a provider
+          network change, not an announcement that a UnitedHealthcare plan is ending. Praxis&apos;s
+          statewide list for other carriers does not establish that those plans are sold in Bend.
         </li>
         <li>
-          <strong>St. Charles:</strong> its current insurance information says Regence, Moda, and
-          Providence no longer offer Medicare Advantage in Central Oregon beginning in 2026. The
-          page lists PacificSource and UnitedHealthcare among commonly billed insurers, but warns
-          that acceptance is not a payment guarantee.
+          <strong>St. Charles:</strong> On October 1, 2026, PacificSource announced that its
+          agreement with St. Charles Health System includes Medicare plans in 2027. Confirm your
+          exact plan, facility and clinician before scheduling care.
         </li>
         <li>
           <strong>Summit Health:</strong> its public statement says it accepts Medicare, Medicare
@@ -171,7 +181,7 @@ export default function DeschutesCountyMedicareAdvantage2027Page() {
         </li>
       </ul>
 
-      <h2 className="pt-4 text-3xl font-bold text-gray-900">Use this checklist when plan data appears</h2>
+      <h2 className="pt-4 text-3xl font-bold text-gray-900">How to compare 2027 plans</h2>
       <ol className="list-decimal space-y-3 pl-7">
         <li>Enter your actual ZIP code in Medicare Plan Compare.</li>
         <li>Compare covered prescriptions and pharmacy pricing before extra benefits.</li>
