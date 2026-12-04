@@ -47,7 +47,7 @@ test("new guides include reviewed dates and primary sources", () => {
     "oregon-health-insurance-changes-2027": "2026-08-27",
     "high-lakes-health-care-medicare-advantage-bend": "2026-09-27",
     "2027-medicare-part-d-changes": "2026-09-27",
-    "2027-medicare-advantage-plans-deschutes-county": "2026-09-27",
+    "2027-medicare-advantage-plans-deschutes-county": "2026-12-04",
     "providence-medicare-advantage-ending-oregon": "2026-09-27",
     "oregon-medigap-birthday-rule": "2026-09-27",
     "oregon-medicare-savings-program-extra-help": "2026-09-27",
