@@ -6,6 +6,7 @@ import { siteConfig } from "./site";
 import type { UtmParams } from "./utm";
 
 export interface CrmLeadInput {
+  idempotencyKey?: string;
   fullName: string;
   email: string;
   phone: string;
@@ -58,6 +59,7 @@ export function buildCrmFormSubmissionPayload(lead: CrmLeadInput): Record<string
 
   return stripUndefined({
     formSlug: CRM_PUBLIC_FORM_SLUG,
+    idempotencyKey: lead.idempotencyKey,
     source: SITE_SOURCE,
     sourceUrl: buildSourceUrl(lead.sourcePath),
     pageSource,
@@ -73,6 +75,12 @@ export function buildCrmFormSubmissionPayload(lead: CrmLeadInput): Record<string
     clientSubmittedAt: cleanString(lead.clientSubmittedAt),
     siteSource: SITE_SOURCE,
   });
+}
+
+export function extractCrmSubmissionId(value: unknown): string | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const receipt = value as Record<string, unknown>;
+  return receipt.success === true ? readRecordString(receipt, "submissionId") : undefined;
 }
 
 export function extractCrmContactId(value: unknown): string | undefined {

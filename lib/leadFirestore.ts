@@ -17,7 +17,10 @@ export interface LeadFirestoreDocumentInput {
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return Object.prototype.toString.call(value) === "[object Object]";
+  // Keep Timestamp and FieldValue intact for Firestore and the duplicate query.
+  if (value === null || typeof value !== "object") return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
 }
 
 function stripUndefinedDeep<T>(value: T): T {
