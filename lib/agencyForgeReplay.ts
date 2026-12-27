@@ -30,6 +30,10 @@ function sourceProject() {
   return env("FIREBASE_PROJECT_ID") ?? env("GOOGLE_CLOUD_PROJECT") ?? env("GCLOUD_PROJECT") ?? env("GCP_PROJECT");
 }
 
+export function websiteEnvironment() {
+  return env("NEXT_PUBLIC_SITE_ENV") ?? "unknown";
+}
+
 const productionOrigins = new Set([
   "https://agencyforgecrm.com", "https://crm-prod-910764532297.us-west1.run.app",
 ]);
@@ -44,7 +48,7 @@ export function crmReceiptMetadata(id: string, lead: LeadPayload, submittedAtIso
   const body = buildCrmFormSubmissionPayload({ ...lead, idempotencyKey: crmIdempotencyKey });
   const key = env("CRM_API_KEY");
   const scope = [
-    "bend:website-lead:v1", sourceProject(), "(default)", env("LEADS_COLLECTION") ?? "website_leads",
+    "bend:website-lead:v1", sourceProject(), websiteEnvironment(), "(default)", env("LEADS_COLLECTION") ?? "website_leads",
     crmOrigin(), CRM_PUBLIC_FORM_SUBMISSION_PATH, submittedAtIso,
   ];
   const canonical = JSON.stringify([...scope, body], (_, value) =>
@@ -53,6 +57,7 @@ export function crmReceiptMetadata(id: string, lead: LeadPayload, submittedAtIso
       : value,
   );
   return {
+    siteEnv: websiteEnvironment(),
     crmIdempotencyKey,
     crmPayloadVersion: 1,
     // A backup created without a key may be reviewed but must never be replayed.
@@ -63,7 +68,7 @@ export function crmReceiptMetadata(id: string, lead: LeadPayload, submittedAtIso
 
 /** A retry must use the original receipt, never fields from a later browser request. */
 export function originalWebsiteLead(id: string, saved: Record<string, unknown>): LeadPayload | undefined {
-  if (!/^[A-Za-z0-9_-]{1,120}$/.test(id) || saved.siteSource !== SITE_SOURCE ||
+  if (!/^[A-Za-z0-9_-]{1,120}$/.test(id) || saved.siteSource !== SITE_SOURCE || saved.siteEnv !== websiteEnvironment() ||
       saved.crmPayloadVersion !== 1 || saved.crmIdempotencyKey !== websiteKey(id) ||
       saved.crmSubmissionId != null || saved.crmContactId != null ||
       typeof saved.crmPayloadFingerprint !== "string" ||
@@ -92,7 +97,7 @@ export async function replayWebsiteLead(
   id: string, saved: Record<string, unknown>,
 ): Promise<{ status: "accepted"; submissionId: string } | { status: "review" | "retry" }> {
   const lead = originalWebsiteLead(id, saved);
-  if (!lead || !sourceProject() || !productionOrigins.has(crmOrigin() ?? "")) {
+  if (!lead || saved.siteEnv !== "production" || !sourceProject() || !productionOrigins.has(crmOrigin() ?? "")) {
     return { status: "review" };
   }
   try {
