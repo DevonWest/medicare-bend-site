@@ -174,6 +174,24 @@ export const PROVIDENCE_COVERAGE_TRANSITION: GuideSource = {
   publisher: "Providence Health Plan",
 };
 
+export const PROVIDENCE_MEDIGAP_TERMINATION: GuideSource = {
+  href: "https://www.providencehealthplan.com/medicare/medicare-supplement-plans/contact-and-forms",
+  label: "Medicare Supplement termination dates and member options",
+  publisher: "Providence Health Plan",
+};
+
+export const PHIP_PROVIDENCE_EXIT: GuideSource = {
+  href: "https://www.pershealth.com/leaving-phip-important-enrollment-information-and-deadlines/",
+  label: "PHIP enrollment information and deadlines",
+  publisher: "PERS Health Insurance Program",
+};
+
+export const PHIP_OUTSIDE_ENROLLMENT: GuideSource = {
+  href: "https://www.pershealth.com/benefits/prescription/important-information-regarding-medicare-part-d-prescription-drug-plan/",
+  label: "PHIP Part D and outside enrollment warning",
+  publisher: "PERS Health Insurance Program",
+};
+
 export const HEALTHSPRING_REBRAND: GuideSource = {
   href: "https://www.hcsc.com/newsroom/news-releases/2026/completes-rebranding-supplement-plans-healthspring",
   label: "Cigna Medicare products transition to HealthSpring",

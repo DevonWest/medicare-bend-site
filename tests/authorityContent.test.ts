@@ -48,7 +48,7 @@ test("new guides include reviewed dates and primary sources", () => {
     "high-lakes-health-care-medicare-advantage-bend": "2026-09-27",
     "2027-medicare-part-d-changes": "2026-09-27",
     "2027-medicare-advantage-plans-deschutes-county": "2026-12-04",
-    "providence-medicare-advantage-ending-oregon": "2026-09-27",
+    "providence-medicare-advantage-ending-oregon": "2026-12-28",
     "oregon-medigap-birthday-rule": "2026-09-27",
     "oregon-medicare-savings-program-extra-help": "2026-09-27",
     "doctors-accepting-medicare-bend": "2026-09-27",
@@ -81,4 +81,23 @@ test("every explicit Open Graph metadata block includes the shared image", () =>
       assert.match(content, /images: \["\/opengraph-image"\]/, path);
     }
   }
+});
+
+test("Providence Medicare Supplement and PHIP dates remain separate from the MA exit", () => {
+  const source = readFileSync(join(root, "app", "providence-medicare-advantage-ending-oregon", "page.tsx"), "utf8");
+  assert.match(source, /published="2026-09-27"/);
+  assert.match(source, /alternates: \{ canonical: siteConfig.url \+ path \}/);
+  assert.match(source, /Yes\. Providence Medicare Supplement coverage ends March 31, 2027/);
+  assert.doesNotMatch(source, /Medicare Supplement policies remain active|that a Providence\s+Medicare Supplement policy is ending/);
+  assert.match(source, /April 1, 2027/);
+  assert.match(source, /June 2, 2027/);
+  assert.match(source, /Medigap termination itself does not create a special election/);
+  assert.match(source, /standalone Part D plan is not ended/);
+  assert.match(source, /December 31, 2026:<\/strong> Deadline to submit PHIP/);
+  assert.match(source, /January 31, 2027:<\/strong> End of the special election period/);
+  assert.match(source, /March 4, 2027:<\/strong> Last day of the stated guaranteed-issue period/);
+  assert.match(source, /including optional dental/);
+  assert.match(source, /PROVIDENCE_MEDIGAP_TERMINATION/);
+  assert.match(source, /PHIP_PROVIDENCE_EXIT/);
+  assert.match(source, /PHIP_OUTSIDE_ENROLLMENT/);
 });

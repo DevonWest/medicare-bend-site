@@ -16,7 +16,7 @@ export const marketUpdatesHub = {
   title: "2027 Medicare Changes in Bend and Oregon",
     description:
       "Track confirmed 2027 Medicare changes affecting Bend, Deschutes County, and Oregon, with pending county plan information clearly labeled.",
-  modifiedDate: "2026-09-27",
+  modifiedDate: "2026-12-28",
 };
 
 /**
@@ -62,10 +62,10 @@ export const marketUpdates: readonly MarketUpdate[] = [
     title: "Providence Medicare Advantage Ending in Oregon for 2027",
     shortTitle: "Providence Medicare Advantage Ending for 2027",
     summary:
-      "Providence Medicare Advantage ends after December 31, 2026. In Central Oregon, St. Charles says Providence Medicare Advantage was already no longer offered beginning in 2026.",
+      "Providence Medicare Advantage ends December 31, 2026; Providence Medicare Supplement ends March 31, 2027. St. Charles reported that Providence Medicare Advantage was already unavailable in Central Oregon beginning in 2026. See the separate PHIP deadlines.",
     publishedDate: "2026-09-27",
-    modifiedDate: "2026-09-27",
-    localStatusLabel: "Statewide exit confirmed; Central Oregon context included",
+    modifiedDate: "2026-12-28",
+    localStatusLabel: "Medicare Advantage and Supplement exits confirmed; PHIP deadlines included",
   },
 ] as const;
 

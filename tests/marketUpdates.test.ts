@@ -15,14 +15,23 @@ import { siteConfig } from "../lib/site";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("every Bend market update has a page and standard sitemap entry", () => {
-  const sitemapUrls = new Set(getMarketUpdateSitemapEntries().map((entry) => entry.url));
+  const sitemapEntries = getMarketUpdateSitemapEntries();
+  const sitemapUrls = new Set(sitemapEntries.map((entry) => entry.url));
 
   assert.ok(sitemapUrls.has(siteConfig.url + marketUpdatesHub.path));
+  assert.equal(sitemapEntries.find(entry => entry.url === siteConfig.url + marketUpdatesHub.path)?.lastModified, marketUpdatesHub.modifiedDate);
   for (const update of marketUpdates) {
     assert.ok(existsSync(join(root, "app", update.path.slice(1), "page.tsx")), update.path);
     assert.ok(sitemapUrls.has(siteConfig.url + update.path), update.path);
     assert.equal(update.publishedDate, "2026-09-27");
-    assert.equal(update.modifiedDate, "2026-09-27");
+    const source = readFileSync(join(root, "app", update.path.slice(1), "page.tsx"), "utf8");
+    if (update.path === "/providence-medicare-advantage-ending-oregon") {
+      assert.equal(update.modifiedDate, "2026-12-28");
+      assert.ok(source.includes(`modified="${update.modifiedDate}"`));
+    } else {
+      assert.equal(update.modifiedDate, "2026-09-27");
+    }
+    assert.equal(sitemapEntries.find(entry => entry.url === siteConfig.url + update.path)?.lastModified, update.modifiedDate);
   }
 });
 
@@ -53,4 +62,5 @@ test("homepage, resources, and tracker surface the update registry", () => {
   assert.match(homepage, /getMarketUpdatesNewestFirst/);
   assert.match(resources, /getMarketUpdatesNewestFirst/);
   assert.match(hub, /getMarketUpdatesNewestFirst/);
+  assert.match(hub, /formatDate\(update.modifiedDate\)/);
 });
