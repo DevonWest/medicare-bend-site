@@ -8,6 +8,13 @@ import { siteConfig } from "@/lib/site";
 
 const pageUrl = siteConfig.url + marketUpdatesHub.path;
 const updates = getMarketUpdatesNewestFirst();
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const formatDate = (date: string) => dateFormatter.format(new Date(date + "T00:00:00Z"));
 
 export const metadata: Metadata = {
   title: marketUpdatesHub.title,
@@ -105,7 +112,7 @@ export default function MedicareChangesBend2027Page() {
                 className="block rounded-2xl border border-blue-200 bg-blue-50 p-6 transition-colors hover:border-blue-400 hover:bg-blue-100"
               >
                 <p className="text-sm font-semibold uppercase tracking-wider text-blue-700">
-                  Updated September 27, 2026 · {update.localStatusLabel}
+                  Updated {formatDate(update.modifiedDate)} · {update.localStatusLabel}
                 </p>
                 <h3 className="mt-2 text-2xl font-bold text-gray-900">{update.shortTitle}</h3>
                 <p className="mt-3 leading-relaxed text-gray-700">{update.summary}</p>
@@ -157,7 +164,7 @@ export default function MedicareChangesBend2027Page() {
             </Link>{" "}
             can help you organize the comparison.
           </p>
-          <p className="text-sm text-gray-500">Tracker published and last reviewed September 27, 2026.</p>
+          <p className="text-sm text-gray-500">Tracker published September 27, 2026 · Last updated {formatDate(marketUpdatesHub.modifiedDate)}.</p>
           <Disclaimer className="mt-8" />
         </div>
       </section>
