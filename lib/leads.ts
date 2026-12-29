@@ -7,8 +7,8 @@
  *
  * Behavior summary:
  *   1. Validate + normalize the payload (`lib/leadValidation.ts`).
- *   2. Look up any lead with the same normalized email OR phone in the
- *      last `DUPLICATE_WINDOW_MS` (10 min) — if found, return its id with
+ *   2. Only collapse equivalent requests with the same applicant and fields
+ *      in the last `DUPLICATE_WINDOW_MS` (10 min). Return their id with
  *      `duplicate: true` instead of writing a new doc.
  *   3. Otherwise, create a new doc with `status: "new"` and the canonical
  *      `source` (SITE_SOURCE) plus all attribution fields.
@@ -31,9 +31,10 @@ import {
   normalizePhone,
   validateLead,
 } from "./leadValidation";
-import { submitCrmLeadForm, type CrmSubmissionResult } from "./crm";
+import { expectedSubmissionId, submitCrmLeadForm, type CrmSubmissionResult } from "./crm";
 import { CRM_PUBLIC_FORM_SLUG, CRM_PUBLIC_FORM_SUBMISSION_PATH } from "./crmPaths";
-import { CRM_SYNC_STATUS, type CrmSyncStatus } from "./leadConstants";
+import { crmReceiptMetadata, originalWebsiteLead, websiteEnvironment, websiteKey } from "./agencyForgeReplay";
+import { SITE_SOURCE, CRM_SYNC_STATUS, type CrmSyncStatus } from "./leadConstants";
 import { getFirestoreAdmin, getFirebaseAdminEnvSummary } from "./firebase-admin";
 import { buildLeadFirestoreDocument } from "./leadFirestore";
 import { getSafeErrorDetails } from "./leadLogging";
@@ -159,6 +160,7 @@ async function updateCrmStatus(
     await ref.update({
       crmSyncStatus: status,
       crmSyncAttempts: attempts,
+      ...(result.ok ? { crmSubmissionId: result.submissionId } : {}),
       crmContactId: synced ? result.contactId ?? null : null,
       crmSyncedAt: synced ? FieldValue.serverTimestamp() : null,
       crmSyncedAtIso: synced ? nowIso : null,
@@ -188,7 +190,10 @@ async function syncLeadToCrm(
 ): Promise<LeadResult> {
   let crmResult: CrmSubmissionResult;
   try {
-    crmResult = await submitCrmLeadFormImpl(payload);
+    crmResult = await submitCrmLeadFormImpl({ ...payload, idempotencyKey: websiteKey(ref.id) });
+    if (crmResult.ok && crmResult.submissionId !== expectedSubmissionId(websiteKey(ref.id))) {
+      crmResult = { ok: false, path: crmResult.path, status: crmResult.status, error: "Missing or mismatched CRM submission receipt." };
+    }
   } catch (err) {
     logLeadError("[leads] CRM form submission threw after Firestore save.", payload, err, {
       leadId: ref.id,
@@ -283,61 +288,61 @@ export async function submitLeadWithDeps(payload: LeadPayload, deps: SubmitLeadD
   const submitCrmLeadFormImpl = deps.submitCrmLeadForm ?? submitCrmLeadForm;
 
   try {
-    // 3) Dedupe — look for any lead in the last 10 minutes whose normalized
-    // email OR phone matches. We run two small queries because Firestore
-    // doesn't support OR across different fields without a composite query.
+    // Use one indexed identity as a candidate filter. A shared phone or email
+    // alone must never collapse a household's distinct requests.
     const cutoff = Timestamp.fromMillis(nowMs - DUPLICATE_WINDOW_MS);
     const col = db.collection(COLLECTION);
 
-    const dedupeChecks = [
-      emailNorm ? { field: "emailNorm", value: emailNorm } : null,
-      phoneNorm ? { field: "phoneNorm", value: phoneNorm } : null,
-    ].filter((check): check is { field: "emailNorm" | "phoneNorm"; value: string } => Boolean(check));
-
-    for (const check of dedupeChecks) {
-      let snap;
-      try {
-        snap = await col.where(check.field, "==", check.value).where("submittedAt", ">=", cutoff).limit(1).get();
-      } catch (err) {
-        if ((deps.useDevFallback ?? shouldUseDevFallback)()) {
-          return getDevFallbackResult(payload, "firestore-duplicate-check-failed", err);
-        }
-        logLeadError("[leads] Firestore duplicate check failed.", payload, err, { dedupeField: check.field });
-        return { ok: false, error: GENERIC_ERROR, errorType: "server" };
-      }
-
-      const doc = snap.docs[0];
-      if (doc) {
-        const existing = doc.data();
-        const crmSyncStatus = extractCrmSyncStatus(existing.crmSyncStatus);
-        const crmSyncAttempts = extractCrmSyncAttempts(existing.crmSyncAttempts);
-
-        if (crmSyncStatus !== CRM_SYNC_STATUS.synced) {
-          console.info("[leads] duplicate lead found but CRM is not synced — retrying CRM sync", {
-            id: doc.id,
-            source: payload.source,
-            sourcePath: cleanString(payload.sourcePath) ?? null,
-            crmSyncStatus: crmSyncStatus ?? "unknown",
-          });
-          return {
-            ...(await syncLeadToCrm(doc.ref, payload, submitCrmLeadFormImpl, crmSyncAttempts)),
-            duplicate: true,
-          };
-        }
-
-        console.info("[leads] duplicate within window — returning existing id", {
-          id: doc.id,
-          source: payload.source,
-          sourcePath: cleanString(payload.sourcePath) ?? null,
+    const identity = emailNorm ? "emailNorm" : "phoneNorm";
+    const requestRef = col.doc();
+    const query = col.where(identity, "==", emailNorm || phoneNorm)
+      .where("submittedAt", ">=", cutoff)
+      .where("submittedAt", "<=", Timestamp.fromMillis(nowMs + 30_000));
+    const receipt = await db.runTransaction(async transaction => {
+      const candidates = await transaction.get(query);
+      const match = candidates.docs.find(candidate => {
+        const saved = candidate.data();
+        return saved.siteSource === SITE_SOURCE && (saved.siteEnv == null || saved.siteEnv === websiteEnvironment()) &&
+          saved.emailNorm === emailNorm && saved.phoneNorm === phoneNorm &&
+          cleanString(saved.fullName)?.toLowerCase() === cleanString(payload.fullName)?.toLowerCase() &&
+          cleanString(saved.zip) === cleanString(payload.zip) &&
+          cleanString(saved.message) === cleanString(payload.message) &&
+          saved.source === payload.source && cleanString(saved.sourcePath) === cleanString(payload.sourcePath);
+      });
+      if (!match) {
+        transaction.create(requestRef, {
+          ...buildLeadFirestoreDocument(payload, nowMs),
+          ...crmReceiptMetadata(requestRef.id, payload, new Date(nowMs).toISOString()),
         });
-        return { ok: true, id: doc.id, duplicate: true, crmSyncStatus: CRM_SYNC_STATUS.synced };
+        return { kind: "new" as const, ref: requestRef };
       }
+      const saved = match.data();
+      const status = extractCrmSyncStatus(saved.crmSyncStatus);
+      const attemptAt = Date.parse(saved.crmLastAttemptAtIso || saved.submittedAtIso);
+      // Let an in-flight delivery finish. A later retry can reclaim a stalled attempt.
+      const original = originalWebsiteLead(match.ref.id, saved);
+      if (!original || !Number.isFinite(attemptAt) ||
+          (status === CRM_SYNC_STATUS.pending && nowMs - attemptAt < 30_000)) {
+        return { kind: "duplicate" as const, ref: match.ref };
+      }
+      transaction.update(match.ref, {
+        crmSyncStatus: CRM_SYNC_STATUS.pending,
+        crmLastAttemptAtIso: new Date(nowMs).toISOString(),
+      });
+      return { kind: "retry" as const, ref: match.ref, saved, original };
+    });
+
+    // External delivery must stay outside Firestore's retriable transaction.
+    const ref = receipt.ref;
+    if (receipt.kind === "duplicate") return { ok: true, id: ref.id, duplicate: true };
+    if (receipt.kind === "retry") {
+      const { saved, original } = receipt;
+      return {
+        ...(await syncLeadToCrm(ref, original, submitCrmLeadFormImpl, extractCrmSyncAttempts(saved.crmSyncAttempts))),
+        duplicate: true,
+      };
     }
 
-    // 4) Build the doc. Strip undefined fields so Firestore doesn't reject them.
-    const doc = buildLeadFirestoreDocument(payload, nowMs);
-
-    const ref = await col.add(doc);
     console.info("[leads] new lead written", {
       id: ref.id,
       source: payload.source,
