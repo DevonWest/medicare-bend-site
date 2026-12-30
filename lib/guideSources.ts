@@ -12,6 +12,12 @@ export const ST_CHARLES_PACIFICSOURCE_2026: GuideSource = {
   publisher: "St. Charles Health System",
 };
 
+export const ST_CHARLES_PACIFICSOURCE_2027: GuideSource = {
+  href: "https://pacificsource.com/article/continued-access-care-through-st-charles-health-system",
+  label: "October 2026 St. Charles agreement for 2027 Medicare plans",
+  publisher: "PacificSource",
+};
+
 export const ST_CHARLES_HISTORICAL_MA: GuideSource = {
   href: "https://stcharleshealthcare.org/news/st-charles-accept-some-medicare-advantage-plans-2024-not-all",
   label: "2024 Medicare Advantage network announcement",
@@ -135,6 +141,12 @@ export const CMS_NEGOTIATED_DRUG_PRICES_2027: GuideSource = {
 export const CMS_PLAN_LANDSCAPE: GuideSource = {
   href: "https://www.cms.gov/medicare/coverage/prescription-drug-coverage",
   label: "Medicare Advantage and Part D landscape files",
+  publisher: "Centers for Medicare & Medicaid Services",
+};
+
+export const CMS_DESCHUTES_LANDSCAPE_NOVEMBER_2026: GuideSource = {
+  href: "https://www.cms.gov/files/zip/cy2027-landscape-202611.zip",
+  label: "2027 plan landscape, November 2026 release (ZIP)",
   publisher: "Centers for Medicare & Medicaid Services",
 };
 

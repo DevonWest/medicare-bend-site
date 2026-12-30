@@ -39,7 +39,7 @@ const resourceSections: Array<{ title: string; intro: string; items: ResourceLin
       {
         href: "/high-lakes-health-care-medicare-advantage-bend",
         title: "High Lakes 2027 Medicare Network Update",
-        body: "See Praxis Health's published 2027 participation list, the unresolved UnitedHealthcare negotiation, and the three checks Bend residents need.",
+        body: "See Praxis Health's 2027 Oregon UnitedHealthcare Medicare Advantage termination and the three checks Bend residents need.",
       },
       {
         href: "/central-oregon-medicare-provider-networks",
@@ -54,7 +54,7 @@ const resourceSections: Array<{ title: string; intro: string; items: ResourceLin
       {
         href: "/st-charles-medicare-plans-bend",
         title: "St. Charles and Medicare Plans",
-        body: "Review what St. Charles currently confirms for Medicare and 2026 Medicare Advantage participation, plus what still requires verification.",
+        body: "Review PacificSource’s St. Charles agreement covering Medicare plans in 2027, plus what still requires plan-specific verification.",
       },
       {
         href: "/summit-health-medicare-bend",
@@ -259,8 +259,7 @@ export default function ResourcesPage() {
             <div>
               <h2 className="text-3xl font-bold text-gray-900">2027 Medicare changes</h2>
               <p className="mt-4 text-lg leading-relaxed text-gray-700">
-                Track confirmed provider and national changes while final Deschutes County plan
-                availability, premiums, and benefits remain pending.
+                Track confirmed provider and national changes and the dated 2027 Deschutes County plan landscape. Verify current plan availability, premiums and benefits by ZIP code.
               </p>
               <Link
                 href={marketUpdatesHub.path}

@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GuideArticle from "@/components/GuideArticle";
 import {
-  HEALTHSPRING_REBRAND,
   MEDICARE_PLAN_COMPARE,
   PRAXIS_2027_INSURANCE_UPDATE,
   PRAXIS_CLINIC_LOCATIONS,
   ST_CHARLES_HISTORICAL_MA,
   ST_CHARLES_INSURANCE,
-  ST_CHARLES_PACIFICSOURCE_2026,
+  ST_CHARLES_PACIFICSOURCE_2027,
   SUMMIT_MEDICARE,
 } from "@/lib/guideSources";
 import { siteConfig } from "@/lib/site";
@@ -20,9 +19,8 @@ const description =
 const sources = [
   PRAXIS_2027_INSURANCE_UPDATE,
   PRAXIS_CLINIC_LOCATIONS,
-  HEALTHSPRING_REBRAND,
   ST_CHARLES_INSURANCE,
-  ST_CHARLES_PACIFICSOURCE_2026,
+  ST_CHARLES_PACIFICSOURCE_2027,
   ST_CHARLES_HISTORICAL_MA,
   SUMMIT_MEDICARE,
   MEDICARE_PLAN_COMPARE,
@@ -50,7 +48,8 @@ export default function ProviderNetworksPage() {
       description={description}
       crumb="Provider Networks"
       published="2026-08-27"
-      modified="2026-09-27"
+      modified="2026-12-30"
+      reviewerName="Devon West"
       sources={sources}
       ctaHeading="Want Help Checking Your Providers?"
       ctaSubheading="Bring your provider list and plan details. Scott can help you compare the plans the agency represents."
@@ -81,19 +80,19 @@ export default function ProviderNetworksPage() {
             <tr className="border-b border-slate-200 align-top">
               <th className="p-3 font-semibold">High Lakes / Praxis Health</th>
               <td className="p-3">
-                Praxis lists Medicare Part B plus Aetna, HealthSpring, PacificSource, and Regence
-                Medicare Advantage participation for Oregon in 2027. It says UnitedHealthcare
-                negotiations are ongoing and a termination could occur.
+                Praxis lists Medicare Part B plus Aetna, Devoted, PacificSource, and Regence
+                Medicare Advantage for Oregon in 2027. Praxis says it will not accept
+                UnitedHealthcare Medicare Advantage in Oregon in 2027.
               </td>
               <td className="p-3">
                 County availability, the full plan product, the exact clinic and clinician, and
-                separate St. Charles participation. The UnitedHealthcare outcome is not final.
+                separate St. Charles participation. This is an Oregon Medicare Advantage provider-network change, not a plan termination.
               </td>
             </tr>
             <tr className="border-b border-slate-200 align-top">
               <th className="p-3 font-semibold">St. Charles Health System</th>
-              <td className="p-3">Its current insurance page lists Medicare and warns that contracts can change. A separate agreement confirms PacificSource Medicare Advantage participation for 2026.</td>
-              <td className="p-3">Your exact plan, facility, and individual clinician. The PacificSource Medicare Advantage agreement described by St. Charles was for one year.</td>
+              <td className="p-3">Its insurance page lists Medicare and PacificSource Medicare Advantage. PacificSource announced on October 1, 2026 that its St. Charles agreement includes Medicare plans in 2027.</td>
+              <td className="p-3">Your exact plan, facility, and individual clinician. The agreement-level announcement does not guarantee participation for every visit.</td>
             </tr>
             <tr className="border-b border-slate-200 align-top">
               <th className="p-3 font-semibold">Summit Health Oregon</th>

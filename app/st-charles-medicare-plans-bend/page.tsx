@@ -6,17 +6,17 @@ import {
   MEDICARE_PLAN_COMPARE,
   ST_CHARLES_HISTORICAL_MA,
   ST_CHARLES_INSURANCE,
-  ST_CHARLES_PACIFICSOURCE_2026,
+  ST_CHARLES_PACIFICSOURCE_2027,
 } from "@/lib/guideSources";
 import { siteConfig } from "@/lib/site";
 
 const path = "/st-charles-medicare-plans-bend";
 const title = "St. Charles and Medicare Plans in Bend";
 const description =
-  "What St. Charles says about Medicare, confirmed 2026 Medicare Advantage context, the 2027 watch list, and how to verify your exact plan.";
+  "What St. Charles and PacificSource say about Medicare in 2027, and how to verify your exact plan, facility and clinician.";
 const sources = [
   ST_CHARLES_INSURANCE,
-  ST_CHARLES_PACIFICSOURCE_2026,
+  ST_CHARLES_PACIFICSOURCE_2027,
   ST_CHARLES_HISTORICAL_MA,
   CMS_PLAN_LANDSCAPE,
   MEDICARE_PLAN_COMPARE,
@@ -37,21 +37,21 @@ export default function StCharlesPage() {
       description={description}
       crumb="St. Charles Plans"
       published="2026-08-27"
-      modified="2026-09-27"
+      modified="2026-12-30"
+      reviewerName="Devon West"
       sources={sources}
       ctaHeading="Review a Plan Around Your St. Charles Care"
       ctaSubheading="Scott can help compare provider and prescription details across the Medicare plans the agency represents."
     >
       <p>
         If you use St. Charles hospitals, clinics, or specialists, verify network participation before
-        choosing a Medicare Advantage plan. St. Charles&apos; current insurance page says its list covers
-        commonly billed plans, can change, and does not guarantee payment.
+        choosing a Medicare Advantage plan. St. Charles&apos; current insurance page advises that contracts can change and recommends contacting your insurance provider about your plan.
       </p>
 
-      <h2 className="pt-4 text-3xl font-bold text-gray-900">Confirmed for 2026</h2>
+      <h2 className="pt-4 text-3xl font-bold text-gray-900">What current 2027 sources confirm</h2>
       <ul className="list-disc space-y-3 pl-7">
         <li><strong>Original Medicare:</strong> St. Charles lists Medicare on its current insurance page.</li>
-        <li><strong>PacificSource Medicare Advantage:</strong> St. Charles announced an agreement keeping these members in network for 2026. Its announcement describes the Medicare Advantage contract as a one-year agreement.</li>
+        <li><strong>PacificSource Medicare Advantage:</strong> PacificSource announced on October 1, 2026, that its agreement with St. Charles includes Medicare plans in 2027. St. Charles also lists PacificSource Medicare Advantage. Confirm your exact plan, facility and clinician.</li>
         <li><strong>UnitedHealthcare:</strong> UnitedHealthcare appears on the current St. Charles list, but the page does not establish that every product or clinician participates. Verify the exact Medicare Advantage plan.</li>
       </ul>
 
@@ -62,12 +62,9 @@ export default function StCharlesPage() {
         to assume those companies&apos; other products, such as Medicare Supplement coverage, are rejected.
       </p>
 
-      <h2 className="pt-4 text-3xl font-bold text-gray-900">What to watch for 2027</h2>
+      <h2 className="pt-4 text-3xl font-bold text-gray-900">What still needs a plan-specific check</h2>
       <p>
-        St. Charles has not published a blanket 2027 Medicare Advantage participation guarantee.
-        The PacificSource announcement cited on this page described a one-year 2026 agreement, and
-        UnitedHealthcare&apos;s appearance on the current insurance list does not establish every
-        2027 product. Confirm both the full plan and the specific St. Charles facility or clinician.
+        The PacificSource agreement includes Medicare plans in 2027, but does not establish every specific visit or billing arrangement. UnitedHealthcare&apos;s appearance on the insurance list does not establish which 2027 products are accepted. Confirm both the full plan and the specific St. Charles facility and clinician.
       </p>
       <p>
         See our{" "}

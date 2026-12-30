@@ -19,6 +19,7 @@ interface GuideArticleProps {
   crumb: string;
   published: string;
   modified: string;
+  reviewerName?: string;
   sources: GuideSource[];
   children: ReactNode;
   ctaHeading?: string;
@@ -37,6 +38,7 @@ export default function GuideArticle({
   crumb,
   published,
   modified,
+  reviewerName = "Scott Lewis",
   sources,
   children,
   ctaHeading,
@@ -67,7 +69,7 @@ export default function GuideArticle({
     image: `${siteConfig.url}/opengraph-image`,
     reviewedBy: {
       "@type": "Person",
-      name: "Scott Lewis",
+      name: reviewerName,
       jobTitle: "Licensed Insurance Agent",
       worksFor: { "@id": `${siteConfig.url}#organization` },
     },
@@ -93,7 +95,7 @@ export default function GuideArticle({
       <article className="bg-white px-4 py-14">
         <div className="mx-auto max-w-4xl">
           <p className="mb-8 text-sm font-medium text-slate-600">
-            Reviewed by Scott Lewis, licensed insurance agent · Last reviewed {reviewedLabel}
+            Reviewed by {reviewerName}, licensed insurance agent · Last reviewed {reviewedLabel}
           </p>
           <div className="space-y-6 text-lg leading-relaxed text-gray-700">{children}</div>
 

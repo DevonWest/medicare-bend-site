@@ -25,12 +25,14 @@ test("every Bend market update has a page and standard sitemap entry", () => {
     assert.ok(sitemapUrls.has(siteConfig.url + update.path), update.path);
     assert.equal(update.publishedDate, "2026-09-27");
     const source = readFileSync(join(root, "app", update.path.slice(1), "page.tsx"), "utf8");
-    if (update.path === "/providence-medicare-advantage-ending-oregon") {
-      assert.equal(update.modifiedDate, "2026-12-28");
-      assert.ok(source.includes(`modified="${update.modifiedDate}"`));
-    } else {
-      assert.equal(update.modifiedDate, "2026-09-27");
-    }
+    const expectedModified: Record<string, string> = {
+      "/high-lakes-health-care-medicare-advantage-bend": "2026-12-30",
+      "/2027-medicare-part-d-changes": "2026-12-30",
+      "/2027-medicare-advantage-plans-deschutes-county": "2026-12-04",
+      "/providence-medicare-advantage-ending-oregon": "2026-12-28",
+    };
+    assert.equal(update.modifiedDate, expectedModified[update.path]);
+    assert.ok(source.includes(`modified="${update.modifiedDate}"`));
     assert.equal(sitemapEntries.find(entry => entry.url === siteConfig.url + update.path)?.lastModified, update.modifiedDate);
   }
 });
