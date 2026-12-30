@@ -81,7 +81,7 @@ export default function MedicareChangesBend2027Page() {
       <JsonLd data={pageSchema} />
       <PageHero
         title={marketUpdatesHub.title}
-        subtitle="A dated local tracker that separates confirmed Medicare changes from plan availability, benefits, and network details that are still pending for Bend and Deschutes County."
+        subtitle="A dated local tracker that separates confirmed Medicare changes from plan-specific availability, benefits, and network details to verify in Bend and Deschutes County."
         crumbs={[
           { href: "/", label: "Home" },
           { href: "/resources", label: "Resources" },
@@ -94,12 +94,10 @@ export default function MedicareChangesBend2027Page() {
           <aside className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-6 text-amber-950">
             <p className="text-sm font-bold uppercase tracking-wider text-amber-800">Current local status</p>
             <p className="mt-3 text-xl font-bold">
-              The official 2027 Deschutes County plan landscape is still pending.
+              CMS listed four individual 2027 Medicare Advantage plans in Deschutes County.
             </p>
             <p className="mt-2 leading-relaxed">
-              Provider and national benefit announcements are useful early signals, but they do not
-              establish which exact plan is available at a Bend ZIP code. We label that distinction
-              on every update.
+              In its November 2026 landscape file, CMS listed three general-enrollment plans and one D-SNP with separate eligibility requirements, all from PacificSource. This is a dated snapshot. Check current options at your ZIP code in Medicare Plan Compare and confirm your exact provider network.
             </p>
           </aside>
 
@@ -128,7 +126,7 @@ export default function MedicareChangesBend2027Page() {
           <h2 className="text-3xl font-bold text-gray-900">2027 review guides</h2>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-gray-700">
             These Oregon and Bend references cover important decisions that do not depend on the
-            final Deschutes County plan count.
+            Deschutes County plan count.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {evergreenGuides.map((guide) => (

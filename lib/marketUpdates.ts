@@ -15,8 +15,8 @@ export const marketUpdatesHub = {
   path: "/2027-medicare-changes-bend" as const,
   title: "2027 Medicare Changes in Bend and Oregon",
     description:
-      "Track confirmed 2027 Medicare changes affecting Bend, Deschutes County, and Oregon, with pending county plan information clearly labeled.",
-  modifiedDate: "2026-12-28",
+      "Track confirmed 2027 Medicare changes affecting Bend, Deschutes County, and Oregon, with dated county plan information and plan-specific network checks.",
+  modifiedDate: "2026-12-30",
 };
 
 /**
@@ -32,10 +32,10 @@ export const marketUpdates: readonly MarketUpdate[] = [
     title: "High Lakes Health Care and Medicare Advantage in Bend: 2027 Network Update",
     shortTitle: "High Lakes 2027 Medicare Network Update",
     summary:
-      "Praxis Health lists its 2027 Oregon Medicare participation and flags UnitedHealthcare negotiations. Bend residents still need to verify county, clinic, and hospital participation.",
+      "Praxis says it will not accept UnitedHealthcare Medicare Advantage in Oregon in 2027. Bend residents still need to verify current county availability, clinic, clinician and hospital participation.",
     publishedDate: "2026-09-27",
-    modifiedDate: "2026-09-27",
-    localStatusLabel: "Provider update confirmed; exact plans still require verification",
+    modifiedDate: "2026-12-30",
+    localStatusLabel: "Oregon UnitedHealthcare Medicare Advantage provider termination confirmed",
   },
   {
     path: "/2027-medicare-part-d-changes",
@@ -44,18 +44,18 @@ export const marketUpdates: readonly MarketUpdate[] = [
     summary:
       "CMS confirms a $700 standard deductible, a $2,400 annual out-of-pocket threshold, and negotiated prices for 15 selected drugs beginning in 2027.",
     publishedDate: "2026-09-27",
-    modifiedDate: "2026-09-27",
-    localStatusLabel: "National benefit amounts confirmed; Oregon plan details pending",
+    modifiedDate: "2026-12-30",
+    localStatusLabel: "National benefit amounts confirmed; check options by ZIP code",
   },
   {
     path: "/2027-medicare-advantage-plans-deschutes-county",
     title: "2027 Medicare Advantage Plans in Deschutes County",
     shortTitle: "Deschutes County 2027 Medicare Advantage Plans",
     summary:
-      "The official CMS 2027 county landscape is not yet posted. Use this status page to separate confirmed provider announcements from plan counts, premiums, and benefits that remain pending.",
+      "CMS’s November 2026 landscape lists four individual Medicare Advantage plans in Deschutes County for 2027, all from PacificSource: three general-enrollment plans and one D-SNP with separate eligibility requirements. Check current options at your ZIP code.",
     publishedDate: "2026-09-27",
-    modifiedDate: "2026-09-27",
-    localStatusLabel: "Official 2027 county landscape pending",
+    modifiedDate: "2026-12-04",
+    localStatusLabel: "November 2026 CMS county landscape: four listed plans",
   },
   {
     path: "/providence-medicare-advantage-ending-oregon",

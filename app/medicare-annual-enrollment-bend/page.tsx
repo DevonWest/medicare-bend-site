@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GuideArticle from "@/components/GuideArticle";
 import {
+  CMS_PLAN_LANDSCAPE,
+  CMS_DESCHUTES_LANDSCAPE_NOVEMBER_2026,
   MEDICARE_OPEN_ENROLLMENT,
   MEDICARE_PLAN_COMPARE,
   PRAXIS_2027_INSURANCE_UPDATE,
   ST_CHARLES_INSURANCE,
+  ST_CHARLES_PACIFICSOURCE_2027,
 } from "@/lib/guideSources";
 import { siteConfig } from "@/lib/site";
 
@@ -14,10 +17,13 @@ const title = "Medicare Annual Enrollment Help in Bend, Oregon";
 const description =
   "Prepare for Medicare Annual Enrollment from October 15 through December 7 with a Bend checklist for doctors, prescriptions, pharmacies, costs, and 2027 changes.";
 const sources = [
+  CMS_PLAN_LANDSCAPE,
+  CMS_DESCHUTES_LANDSCAPE_NOVEMBER_2026,
   MEDICARE_OPEN_ENROLLMENT,
   MEDICARE_PLAN_COMPARE,
   PRAXIS_2027_INSURANCE_UPDATE,
   ST_CHARLES_INSURANCE,
+  ST_CHARLES_PACIFICSOURCE_2027,
 ];
 
 export const metadata: Metadata = {
@@ -50,7 +56,8 @@ export default function MedicareAnnualEnrollmentBendPage() {
       description={description}
       crumb="Annual Enrollment in Bend"
       published="2026-09-27"
-      modified="2026-09-27"
+      modified="2026-12-30"
+      reviewerName="Devon West"
       sources={sources}
       ctaHeading="Schedule a No-Cost Annual Medicare Review"
       ctaSubheading="Bring your Annual Notice of Change, doctors, prescriptions, pharmacies, and questions."
@@ -97,20 +104,17 @@ export default function MedicareAnnualEnrollmentBendPage() {
       <h2 className="pt-4 text-3xl font-bold text-gray-900">Important 2027 Bend issues to review</h2>
       <ul className="list-disc space-y-3 pl-7">
         <li>
-          High Lakes / Praxis published a 2027 Oregon Medicare participation update and says
-          UnitedHealthcare negotiations are ongoing.
+          Praxis says it will not accept UnitedHealthcare Medicare Advantage in Oregon in 2027. This is a provider-network change, not a plan termination.
         </li>
         <li>
-          The official 2027 Deschutes County plan landscape, premiums, and benefits must be checked
-          when CMS makes the local data available.
+          CMS listed four individual Medicare Advantage plans in Deschutes County for 2027 in its November 2026 landscape: three general-enrollment plans and one D-SNP with separate eligibility requirements, all from PacificSource. Check current options at your ZIP code.
         </li>
         <li>
           The standard Part D deductible rises to $700 and the annual out-of-pocket threshold rises
           to $2,400 in 2027.
         </li>
         <li>
-          St. Charles, Summit, High Lakes, specialists, and facilities should be verified separately
-          for a specific Medicare Advantage product.
+          PacificSource announced a St. Charles agreement that includes Medicare plans in 2027. Confirm your exact plan, St. Charles facility, High Lakes or Summit clinic, and individual clinicians separately.
         </li>
       </ul>
       <p>

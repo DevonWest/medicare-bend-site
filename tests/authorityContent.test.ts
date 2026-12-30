@@ -38,21 +38,21 @@ test("service-area schema does not claim LocalBusiness, street address, or appro
 
 test("new guides include reviewed dates and primary sources", () => {
   const guidePaths = {
-    "central-oregon-medicare-provider-networks": "2026-09-27",
-    "st-charles-medicare-plans-bend": "2026-09-27",
+    "central-oregon-medicare-provider-networks": "2026-12-30",
+    "st-charles-medicare-plans-bend": "2026-12-30",
     "summit-health-medicare-bend": "2026-09-27",
     "medicare-advantage-vs-supplement-bend": "2026-08-27",
     "moving-to-bend-medicare": "2026-08-27",
     "health-insurance-bend": "2026-08-27",
     "oregon-health-insurance-changes-2027": "2026-08-27",
-    "high-lakes-health-care-medicare-advantage-bend": "2026-09-27",
-    "2027-medicare-part-d-changes": "2026-09-27",
+    "high-lakes-health-care-medicare-advantage-bend": "2026-12-30",
+    "2027-medicare-part-d-changes": "2026-12-30",
     "2027-medicare-advantage-plans-deschutes-county": "2026-12-04",
     "providence-medicare-advantage-ending-oregon": "2026-12-28",
     "oregon-medigap-birthday-rule": "2026-09-27",
     "oregon-medicare-savings-program-extra-help": "2026-09-27",
     "doctors-accepting-medicare-bend": "2026-09-27",
-    "medicare-annual-enrollment-bend": "2026-09-27",
+    "medicare-annual-enrollment-bend": "2026-12-30",
   } as const;
 
   for (const [path, modified] of Object.entries(guidePaths)) {
@@ -100,4 +100,46 @@ test("Providence Medicare Supplement and PHIP dates remain separate from the MA 
   assert.match(source, /PROVIDENCE_MEDIGAP_TERMINATION/);
   assert.match(source, /PHIP_PROVIDENCE_EXIT/);
   assert.match(source, /PHIP_OUTSIDE_ENROLLMENT/);
+});
+
+test("Bend companion guides use the verified 2027 provider and county status", () => {
+  const page = (slug: string) => readFileSync(join(root, "app", slug, "page.tsx"), "utf8");
+  const highLakes = page("high-lakes-health-care-medicare-advantage-bend");
+  const networks = page("central-oregon-medicare-provider-networks");
+  const stCharles = page("st-charles-medicare-plans-bend");
+  const annual = page("medicare-annual-enrollment-bend");
+  const partD = page("2027-medicare-part-d-changes");
+  const tracker = page("2027-medicare-changes-bend");
+  const resources = page("resources");
+  const market = readFileSync(join(root, "lib", "marketUpdates.ts"), "utf8");
+  for (const content of [highLakes, networks, annual, market]) {
+    assert.match(content, /will not accept\s+(?:this coverage|UnitedHealthcare\s+Medicare Advantage)/);
+    assert.doesNotMatch(content, /UnitedHealthcare\s+negotiations are ongoing|unresolved UnitedHealthcare negotiation|UnitedHealthcare outcome is not final/);
+  }
+  assert.match(highLakes, /January 1, 2027/);
+  assert.match(highLakes, /not a plan termination/);
+  assert.match(highLakes, /Oregon commercial insurance and Washington Medicare Advantage have separate statuses/);
+  assert.match(highLakes, /Devoted Medicare Advantage/);
+  assert.doesNotMatch(highLakes, /HealthSpring Medicare Advantage", "Listed/);
+  for (const content of [networks, stCharles, annual]) {
+    assert.match(content, /ST_CHARLES_PACIFICSOURCE_2027/);
+    assert.match(content, /includes Medicare plans in 2027/);
+    assert.doesNotMatch(content, /one-year agreement|participation for 2026\./);
+  }
+  assert.match(guideSources.ST_CHARLES_PACIFICSOURCE_2027.href, /pacificsource\.com\/article\/continued-access-care-through-st-charles-health-system/);
+  for (const content of [annual, tracker, market]) {
+    assert.match(content, /four individual/);
+    assert.match(content, /three general-enrollment plans and one D-SNP/i);
+    assert.match(content, /November 2026/);
+  }
+  assert.match(partD, /CMS has published its 2027 plan landscape files/);
+  assert.doesNotMatch([tracker, resources, market, partD].join("\n"), /landscape is still pending|landscape is not yet posted|county landscape pending|when official 2027 county files are posted|availability, premiums, and benefits remain pending/);
+  for (const content of [highLakes, networks, stCharles, annual, partD]) {
+    assert.match(content, /reviewerName="Devon West"/);
+    assert.match(content, /modified="2026-12-30"/);
+  }
+  const guide = readFileSync(join(root, "components", "GuideArticle.tsx"), "utf8");
+  assert.match(guide, /reviewerName = "Scott Lewis"/);
+  assert.match(guide, /name: reviewerName/);
+  assert.match(guide, /Reviewed by \{reviewerName\}/);
 });

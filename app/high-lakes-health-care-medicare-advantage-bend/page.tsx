@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GuideArticle from "@/components/GuideArticle";
 import {
-  HEALTHSPRING_REBRAND,
   HIGH_LAKES_NEW_PATIENTS,
   MEDICARE_PLAN_COMPARE,
   PRAXIS_2027_INSURANCE_UPDATE,
@@ -14,13 +13,12 @@ import { siteConfig } from "@/lib/site";
 const path = "/high-lakes-health-care-medicare-advantage-bend";
 const title = "High Lakes Health Care & Medicare Advantage in Bend: 2027 Update";
 const description =
-  "See the 2027 Medicare participation update for High Lakes and Praxis Health in Bend, including UnitedHealthcare negotiations and a three-step network check.";
+  "Check High Lakes and Praxis Medicare participation in Bend for 2027, including the UnitedHealthcare Medicare Advantage network change in Oregon.";
 const sources = [
   PRAXIS_2027_INSURANCE_UPDATE,
   PRAXIS_CLINIC_LOCATIONS,
   HIGH_LAKES_NEW_PATIENTS,
   ST_CHARLES_INSURANCE,
-  HEALTHSPRING_REBRAND,
   MEDICARE_PLAN_COMPARE,
 ];
 
@@ -40,22 +38,22 @@ export const metadata: Metadata = {
 const participation = [
   ["Original Medicare", "Praxis lists Medicare Part B for 2027."],
   ["Aetna Medicare Advantage", "Listed by Praxis for Oregon in 2027."],
-  ["HealthSpring Medicare Advantage", "Listed by Praxis. Cigna Medicare products now use the HealthSpring name."],
+  ["Devoted Medicare Advantage", "Listed by Praxis for Oregon in 2027; verify whether the plan is offered at your ZIP code."],
   ["PacificSource Medicare Advantage", "Listed by Praxis for Oregon in 2027."],
   ["Regence Medicare Advantage", "Listed by Praxis for Oregon in 2027."],
-  ["UnitedHealthcare Medicare Advantage", "Praxis says negotiations are ongoing and a termination could occur. Do not treat this as either confirmed participation or a confirmed termination."],
+  ["UnitedHealthcare Medicare Advantage", "Praxis says it will not accept this coverage in Oregon starting January 1, 2027."],
 ] as const;
 
 const faqItems = [
   {
     question: "Which Medicare Advantage plans does Praxis list for Oregon in 2027?",
     answer:
-      "Praxis lists Aetna, HealthSpring, PacificSource, and Regence Medicare Advantage for Oregon. That statewide list does not prove every product is available in Deschutes County or accepted by every High Lakes clinician.",
+      "Praxis lists Aetna, Devoted, PacificSource, and Regence Medicare Advantage for Oregon. That statewide list does not prove every product is available in Deschutes County or accepted by every High Lakes clinician.",
   },
   {
-    question: "Is High Lakes leaving UnitedHealthcare in 2027?",
+    question: "Is UnitedHealthcare Medicare Advantage accepted at High Lakes in Oregon in 2027?",
     answer:
-      "Praxis says negotiations are ongoing and that a termination could occur. Treat the status as unresolved until Praxis, the plan, and current directories confirm the outcome.",
+      "Praxis says no: it will not accept UnitedHealthcare Medicare Advantage in Oregon starting January 1, 2027. This is a provider-network change, not a plan termination. Oregon commercial insurance and Washington Medicare Advantage have separate statuses. Confirm your exact plan with Praxis and the carrier.",
   },
   {
     question: "Does a High Lakes contract mean St. Charles is also in network?",
@@ -77,7 +75,8 @@ export default function HighLakesMedicareAdvantagePage() {
       description={description}
       crumb="High Lakes 2027 Network"
       published="2026-09-27"
-      modified="2026-09-27"
+      modified="2026-12-30"
+      reviewerName="Devon West"
       sources={sources}
       articleType="NewsArticle"
       articleSection="Central Oregon Medicare provider networks"
@@ -99,9 +98,7 @@ export default function HighLakesMedicareAdvantagePage() {
       </p>
 
       <aside className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-6 text-base text-amber-950">
-        <strong>UnitedHealthcare status:</strong> Praxis says negotiations are ongoing and that a
-        termination could occur. As of this review, that is an unresolved negotiation—not a
-        confirmed 2027 termination and not a guarantee of continued participation.
+        <strong>UnitedHealthcare status:</strong> Praxis says it will not accept UnitedHealthcare Medicare Advantage in Oregon starting January 1, 2027. This is a provider-network change, not a plan termination. Oregon commercial insurance and Washington Medicare Advantage have separate statuses.
       </aside>
 
       <h2 className="pt-4 text-3xl font-bold text-gray-900">What Praxis currently lists for 2027</h2>
@@ -125,10 +122,7 @@ export default function HighLakesMedicareAdvantagePage() {
       </div>
 
       <p>
-        “Cigna Medicare” may still appear in older materials or conversations. Health Care Service
-        Corporation says those Medicare products have transitioned to the <strong>HealthSpring</strong>{" "}
-        name, with existing contracts carrying over. Always use the complete plan name and contract
-        information shown for 2027.
+        Praxis&apos;s current Oregon list includes Devoted Medicare Advantage, but does not list HealthSpring Medicare Advantage. Do not assume an older carrier listing or a statewide contract establishes participation in a particular Bend plan. Always use the complete 2027 plan name and contract information.
       </p>
 
       <h2 className="pt-4 text-3xl font-bold text-gray-900">The three checks Bend residents need</h2>

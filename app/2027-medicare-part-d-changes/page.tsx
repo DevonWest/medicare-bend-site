@@ -13,7 +13,7 @@ import { siteConfig } from "@/lib/site";
 const path = "/2027-medicare-part-d-changes";
 const title = "2027 Medicare Part D Changes: Deductible, Cap & Drug Prices";
 const description =
-  "Understand the confirmed 2027 Part D $700 standard deductible, $2,400 out-of-pocket threshold, negotiated prices for 15 drugs, and plan details still pending.";
+  "Understand the confirmed 2027 Part D $700 standard deductible, $2,400 out-of-pocket threshold, negotiated prices for 15 drugs, and how to check plans at your ZIP code.";
 const sources = [
   CMS_2027_PART_D_ANNOUNCEMENT,
   CMS_2027_PART_D_BID_FACT_SHEET,
@@ -84,7 +84,8 @@ export default function MedicarePartDChanges2027Page() {
       description={description}
       crumb="2027 Part D Changes"
       published="2026-09-27"
-      modified="2026-09-27"
+      modified="2026-12-30"
+      reviewerName="Devon West"
       sources={sources}
       articleType="NewsArticle"
       articleSection="Medicare Part D changes"
@@ -153,7 +154,7 @@ export default function MedicarePartDChanges2027Page() {
         are in the Part D benefit.
       </p>
 
-      <h2 className="pt-4 text-3xl font-bold text-gray-900">What is still pending for Bend and Oregon</h2>
+      <h2 className="pt-4 text-3xl font-bold text-gray-900">What to verify for Bend and Oregon</h2>
       <ul className="list-disc space-y-3 pl-7">
         <li>Which standalone Part D and Medicare Advantage drug plans are offered at your ZIP code.</li>
         <li>Each plan&apos;s final premium, formulary, tiers, deductible design, and pharmacy network.</li>
@@ -161,12 +162,11 @@ export default function MedicarePartDChanges2027Page() {
         <li>Your own estimated annual cost and whether you qualify for Extra Help.</li>
       </ul>
       <p>
-        As of September 27, 2026, CMS&apos; public landscape page still identifies the 2026 landscape
-        file. We will update our{" "}
+        CMS has published its 2027 plan landscape files. Use Medicare Plan Compare for current plan, pharmacy and drug information, and our{" "}
         <Link href="/2027-medicare-changes-bend" className="font-semibold text-blue-700 underline">
           Bend 2027 Medicare tracker
         </Link>{" "}
-        when official 2027 county files are posted.
+        for dated local updates.
       </p>
 
       <h2 className="pt-4 text-3xl font-bold text-gray-900">A better way to compare Part D plans</h2>
